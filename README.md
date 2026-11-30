@@ -8,7 +8,7 @@
 
 [![Install Smoke Logo](https://img.shields.io/badge/Install_Smoke_Logo-one_click-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Virojet/Shell-Shockers-Smoke-Logo/main/Shell-Shockers-Smoke-Logo.user.js)
 
-[![Version](https://img.shields.io/badge/version-1.0.2-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
+[![Version](https://img.shields.io/badge/version-1.0.4-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](./LICENSE)
 [![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fvirojet-smoke-logo%2Finstalls&query=%24.value&label=installs&color=2ea44f&style=flat-square)](#privacy)
 

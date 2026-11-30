@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Smoke Logo
 // @namespace    https://github.com/Virojet
-// @version      1.0.3
+// @version      1.0.4
 // @description  Put your own picture on the smoke of grenade and rocket blasts. The puffs keep the game's shape, size and fade, and only you see it.
 // @author       Virojet
 // @license      MIT
@@ -127,7 +127,7 @@
   "use strict";
   if (window.ssSmokeLogo) return;   // already running: Tampermonkey and the Mod Menu both started it
 
-  const VERSION = "1.0.3";
+  const VERSION = "1.0.4";
   const STORE = "ssSmokeLogo";
   // The game's particle atlas, as read from its code: one 2048 px canvas of 16 x 16 cells, 128 px each.
   const ATLAS = 2048, CELL = 128;
@@ -331,7 +331,29 @@
     if (text != null) e.textContent = text;
     return e;
   }
-  const sound = name => { try { window.BAWK?.play?.(name); } catch { /* sounds aren't ready */ } };
+  let soundSeq = 0;
+  function sound(name) {
+    try {
+      const bawk = window.BAWK;
+      if (!bawk || typeof bawk.play !== "function") return;
+      if (bawk.sounds && !Object.prototype.hasOwnProperty.call(bawk.sounds, name)) return;
+      const ctx = bawk.audioCtx;
+      if (ctx && (ctx.state === "suspended" || ctx.state === "interrupted")) {
+        const at = performance.now(), seq = ++soundSeq;
+        if (typeof bawk.resume === "function") {
+          try { bawk.resume(); } catch { /* ignore */ }
+        }
+        Promise.resolve(typeof ctx.resume === "function" ? ctx.resume() : null).then(() => {
+          if (seq === soundSeq && ctx.state === "running" && performance.now() - at <= 400) {
+            try { bawk.play(name); } catch { /* sounds aren't ready */ }
+          }
+        }).catch(() => {});
+        return;
+      }
+      soundSeq++;
+      bawk.play(name);
+    } catch { /* sounds aren't ready */ }
+  }
   // Is there anything in the controls that is not saved yet?
   const changed = () => !!pending && (pending.image !== saved.image || pending.enabled !== saved.enabled);
   // The one short line next to the buttons: what went wrong (red), what was done, or what to press next. It is empty the rest
