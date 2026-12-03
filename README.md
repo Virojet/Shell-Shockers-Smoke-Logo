@@ -8,7 +8,7 @@
 
 [![Install Smoke Logo](https://img.shields.io/badge/Install_Smoke_Logo-one_click-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Virojet/Shell-Shockers-Smoke-Logo/main/Shell-Shockers-Smoke-Logo.user.js)
 
-[![Version](https://img.shields.io/badge/version-1.0.4-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
+[![Version](https://img.shields.io/badge/version-1.0.5-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](./LICENSE)
 [![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fvirojet-smoke-logo%2Finstalls&query=%24.value&label=installs&color=2ea44f&style=flat-square)](#privacy)
 
@@ -52,7 +52,8 @@ If you have the [Mod Menu](https://github.com/Virojet/Shell-Shockers-Mod-Menu), 
 - The picture is shrunk to 128 pixels square when you pick it, so very fine detail is lost.
 - It's a look for your own screen. It doesn't show anything the game doesn't, and it doesn't change how smoke blocks your view.
 - Smoke Logo hooks into how the game sets up its smoke. If a game update changes that, the logo simply stops showing and the game's own smoke comes back. Nothing else breaks.
-- It works alone. If a future Better HUD has its own Smoke Logo, this script stands down and lets that one run.
+- **One smoke-logo mod at a time.** [Shellstrike](https://github.com/Virojet/Shell-Shockers-Shellstrike-Mod) puts its own logo on the same smoke, so only one of them can show. While Shellstrike is on, Smoke Logo pauses and its Settings block says so; turn Shellstrike off in the Mod Menu or Tampermonkey and your picture comes back. Your picture and settings are kept meanwhile.
+- If a future Better HUD has its own Smoke Logo, this script stands down and lets that one run.
 
 ## Turning it off
 
@@ -65,7 +66,16 @@ Untick **Show on grenade smoke** and press **Confirm**, or switch the script off
 
 ## Changelog
 
-#### v1.0.3 — current
+#### v1.0.5 — current
+
+- **Works out who shows the smoke logo with Shellstrike installed.** Both put a logo on the same smoke. Before, one of them silently failed, depending on which loaded first. Now Shellstrike always wins while it's on: Smoke Logo pauses, says so in its Settings block, and comes back when Shellstrike is switched off. Use one smoke-logo mod at a time.
+- If the smoke can't take your picture, the Settings block says why, instead of only a note in the browser console.
+
+#### v1.0.4
+
+- Button sounds in the Settings block come back after the browser pauses the game's audio.
+
+#### v1.0.3
 
 - **Settings scroll on small screens.** With Smoke Logo in it, the Settings window is held to the height of your browser window and scrolls, as it does with Gun Sounds. It used to run off the top and bottom on lower resolutions, cutting off the tabs and the game's **Confirm**.
 - **Under Kill Sounds:** if Kill Sounds loaded after Smoke Logo, Smoke Logo moves below it, so Kill Sounds stays beside Language instead of dropping to the bottom of the tab.

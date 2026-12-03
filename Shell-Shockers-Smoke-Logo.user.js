@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Smoke Logo
 // @namespace    https://github.com/Virojet
-// @version      1.0.4
+// @version      1.0.5
 // @description  Put your own picture on the smoke of grenade and rocket blasts. The puffs keep the game's shape, size and fade, and only you see it.
 // @author       Virojet
 // @license      MIT
@@ -122,12 +122,18 @@
    Next to Better HUD: it hooks no Better HUD code. If a Better HUD build ever has its own Smoke Logo row, this script
    stands down and lets that one run.
 
+   Next to Shellstrike: Shellstrike puts its fixed logo on the same blast smoke, through the same atlas cell (240), so
+   only one of them can own it. While Shellstrike is running (window.ssShellstrike.status().running), Shellstrike owns
+   it: this script hooks and paints nothing, its Settings cell says why, and status() reports pausedFor "Shellstrike".
+   That holds whichever script loads first. A Mod Menu switch is acted on at once (before Shellstrike's artwork has
+   loaded, so its check of the cell finds it empty); anything else within a second. Use one smoke-logo mod at a time.
+
    window.ssSmokeLogo: version, settings(), set({ enabled, image }), status(). */
 (() => {
   "use strict";
   if (window.ssSmokeLogo) return;   // already running: Tampermonkey and the Mod Menu both started it
 
-  const VERSION = "1.0.4";
+  const VERSION = "1.0.5";
   const STORE = "ssSmokeLogo";
   // The game's particle atlas, as read from its code: one 2048 px canvas of 16 x 16 cells, 128 px each.
   const ATLAS = 2048, CELL = 128;
@@ -179,7 +185,8 @@
   const refused = new WeakSet();   // atlas textures this script will not touch (changed game)
   const cellAt = c => [(c % 16) * CELL, (15 - Math.floor(c / 16)) * CELL];   // the canvas is stored upside down: cell c sits in row 15 - floor(c / 16) from the top
   let blocked = "";
-  const refuse = (tex, why) => { refused.add(tex); blocked = why; once("atlas", "Not painting the smoke logo: " + why + " (the game may have changed)."); return false; };
+  // why: shown in the Settings cell and in status(); hint: the likely cause, for the console.
+  const refuse = (tex, why, hint) => { refused.add(tex); blocked = why; once("atlas", "Not painting the smoke logo: " + why + " (" + (hint || "the game may have changed") + ")."); refresh(); return false; };
 
   // m: a smoke sprite manager. The game's puff with the picture on it goes into the logo cell; source-atop keeps the
   // puff's alpha exactly, so the silhouette and opacity are the game's.
@@ -194,7 +201,7 @@
       const [px, py] = cellAt(PUFF), [lx, ly] = cellAt(LOGO);
       if (!painted.has(tex)) {   // first time on this atlas: the cell has to be empty
         const d = ctx.getImageData(lx, ly, CELL, CELL).data;
-        for (let i = 3; i < d.length; i += 4) if (d[i]) return refuse(tex, "its logo cell is in use");
+        for (let i = 3; i < d.length; i += 4) if (d[i]) return refuse(tex, "its smoke cell is in use", "another smoke-logo mod may be drawing there; use one at a time");
       }
       const t = document.createElement("canvas");
       t.width = t.height = CELL;
@@ -322,7 +329,8 @@
 #${CELL_ID} .sssl-preview img[hidden], #${CELL_ID} .sssl-empty[hidden], #${CELL_ID} .sssl-confirm[hidden], #${CELL_ID} .sssl-note:empty { display: none; }
 #${CELL_ID} .sssl-empty { text-align: center; padding: 0.1em; font-size: 0.8em; line-height: 1.1; color: var(--ss-blue5, #0a4a63); }
 #${CELL_ID} .sssl-note { flex: 1 1 12em; min-width: 0; margin: 0; font-size: 0.9em; }
-#${CELL_ID} .sssl-note.sssl-bad { color: var(--ss-red, #d15354); }`;
+#${CELL_ID} .sssl-note.sssl-bad { color: var(--ss-red, #d15354); }
+#${CELL_ID}.sssl-paused .sssl-note { flex-basis: 100%; font-weight: bold; }`;
   let ui = null, pending = null;
 
   function el(tag, cls, text) {
@@ -450,8 +458,10 @@
     ui.empty.hidden = !!p.image;
     if (!p.image) ui.img.removeAttribute("src"); else if (ui.img.getAttribute("src") !== p.image) ui.img.src = p.image;
     ui.confirm.hidden = !dirty;
-    ui.note.textContent = m ? m.text : dirty ? (p.image ? "Press Confirm to keep this." : "Press Confirm to remove it.") : "";
-    ui.note.classList.toggle("sssl-bad", !!m && !m.ok);
+    const why = pausedNote();
+    ui.note.textContent = m ? m.text : dirty ? (p.image ? "Press Confirm to keep this." : "Press Confirm to remove it.") : why;
+    ui.note.classList.toggle("sssl-bad", m ? !m.ok : !dirty && !!why && !yielding);
+    ui.cell.classList.toggle("sssl-paused", yielding);
   }
   // The cell's own Confirm: keeps what is in the controls right now, the same as the game's Confirm does through onClick().
   function keep() {
@@ -515,9 +525,14 @@
   }
 
   /* ---- On and off ---- */
-  let running = false, timer = 0, standDown = false;
+  let running = false, timer = 0, standDown = false, yielding = false;
   // A Better HUD build with its own Smoke Logo row (it would use the same atlas cell): let that one run.
   const betterHudHasLogo = () => typeof window.__ssbSmokeLogoRow === "function";
+  // Shellstrike puts its own logo on the same smoke through the same cell. While it runs it owns the cell, whichever
+  // script loaded first, and this one waits (its settings still work and are kept for later).
+  const shellstrikeOn = () => { try { const s = window.ssShellstrike; return !!(s && typeof s.status === "function" && s.status().running); } catch { return false; } };
+  const YIELD_NOTE = "Paused: Shellstrike is on and puts its own logo on the same smoke. Use one smoke-logo mod at a time: turn Shellstrike off in the Mod Menu or Tampermonkey to show your picture.";
+  const pausedNote = () => yielding ? YIELD_NOTE : blocked && saved.enabled ? "Your picture can't show: " + blocked + "." : "";
   // Every second: hook the sprite class while a logo is wanted (again, if it was replaced or removed), take the hook out
   // while it is not, and put the settings cell back if Vue removed it.
   function tick() {
@@ -529,6 +544,13 @@
       once("standdown", "Better HUD has its own Smoke Logo: standing down.");
     }
     if (standDown) return;
+    const other = shellstrikeOn();
+    if (other !== yielding) {
+      yielding = other;
+      if (other) { unhook(); blocked = ""; }   // its cell is Shellstrike's now; a later refusal is about a new atlas
+      refresh();
+    }
+    if (yielding) { if (!ui || !ui.cell.isConnected) injectUI(); else keepBelowKillSounds(); return; }
     if (wanted()) { if (!hooked || !inChain(chain) || (spriteProto() || chain.proto) !== chain.proto) { hooked = false; hook(); } } else if (hooked) unhook();
     if (!ui || !ui.cell.isConnected) injectUI();
     else keepBelowKillSounds();
@@ -546,6 +568,7 @@
     if (running) return;
     running = true;
     document.addEventListener("click", onClick, true);
+    window.addEventListener("ssmodmenu:change", tick);   // Shellstrike switched in the Mod Menu: act before it loads its artwork
     if (saved.image && !logoImg) loadImage();
     tick();
     timer = setInterval(tick, 1000);
@@ -555,7 +578,9 @@
     running = false;
     clearInterval(timer);
     document.removeEventListener("click", onClick, true);
+    window.removeEventListener("ssmodmenu:change", tick);
     unhook();
+    yielding = false;
     removeUI();
     logoImg = null;
   }
@@ -570,7 +595,10 @@
       if (ui) revert({ ...saved });
       return { ...saved };
     },
-    status: () => ({ running, standDown, enabled: saved.enabled, hasImage: !!saved.image, logoReady: !!logoImg, hooked: hooked && inChain(chain), blocked, settingsShown: !!ui && ui.cell.isConnected }),
+    // owner: this script gets the smoke cell when it wants it; pausedFor / reason: who has it instead, and why.
+    status: () => ({ running, standDown, enabled: saved.enabled, hasImage: !!saved.image, logoReady: !!logoImg, hooked: hooked && inChain(chain), blocked, settingsShown: !!ui && ui.cell.isConnected,
+      owner: running && !standDown && !yielding, pausedFor: standDown ? "Better HUD" : yielding ? "Shellstrike" : "",
+      reason: standDown ? "Better HUD has its own Smoke Logo row." : yielding ? YIELD_NOTE : blocked ? "Your picture can't show: " + blocked + "." : "" }),
   };
 
   start();
