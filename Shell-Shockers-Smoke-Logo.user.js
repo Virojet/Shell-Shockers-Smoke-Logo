@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Smoke Logo
 // @namespace    https://github.com/Virojet
-// @version      1.0.5
+// @version      1.0.6
 // @description  Put your own picture on the smoke of grenade and rocket blasts. The puffs keep the game's shape, size and fade, and only you see it.
 // @author       Virojet
 // @license      MIT
@@ -133,7 +133,7 @@
   "use strict";
   if (window.ssSmokeLogo) return;   // already running: Tampermonkey and the Mod Menu both started it
 
-  const VERSION = "1.0.5";
+  const VERSION = "1.0.6";
   const STORE = "ssSmokeLogo";
   // The game's particle atlas, as read from its code: one 2048 px canvas of 16 x 16 cells, 128 px each.
   const ATLAS = 2048, CELL = 128;
@@ -320,6 +320,8 @@
   const CSS = `
 #settingsPopup:has(#${CELL_ID}) { max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 #${CELL_ID} { min-width: 0; grid-column: 1 / -1; }
+#settings_misc.settings-columns > #${CELL_ID} { margin-top: var(--ss-space-md); }
+#settings_misc.settings-tab-hidden > #${CELL_ID} { display: none; }   /* 1.2 keeps hidden tabs in the layout: this cell mustn't make the other tabs taller */
 #${CELL_ID} .sssl-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1em; }
 #${CELL_ID} .sssl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin-top: 0.3em; }
 #${CELL_ID} .ss_button, #${CELL_ID} label { flex: none; }
@@ -374,7 +376,8 @@
     refresh();
   }
   function injectUI() {
-    const grid = document.querySelector("#settings_misc > .display-grid");
+    // 1.2: the speaker tab is itself the grid (three columns); before 1.2 it held one.
+    const grid = document.querySelector("#settings_misc.settings-columns") || document.querySelector("#settings_misc > .display-grid");
     if (!grid) return;
     if (ui) removeUI();
     const cell = el("div", "f_col");
