@@ -8,7 +8,7 @@
 
 [![Install Smoke Logo](https://img.shields.io/badge/Install_Smoke_Logo-one_click-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Virojet/Shell-Shockers-Smoke-Logo/main/Shell-Shockers-Smoke-Logo.user.js)
 
-[![Version](https://img.shields.io/badge/version-1.0.9-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
+[![Version](https://img.shields.io/badge/version-1.0.10-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](./LICENSE)
 [![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fvirojet-smoke-logo%2Finstalls&query=%24.value&label=installs&color=2ea44f&style=flat-square)](#privacy)
 
@@ -51,7 +51,8 @@ If you have the [Mod Menu](https://github.com/Virojet/Shell-Shockers-Mod-Menu), 
 - Settings and the picture are kept **per site**: shellshock.io and each mirror site keep their own.
 - The picture is shrunk to 128 pixels square when you pick it, so very fine detail is lost.
 - It's a look for your own screen. It doesn't show anything the game doesn't, and it doesn't change how smoke blocks your view.
-- Smoke Logo hooks into how the game sets up its smoke. If a game update changes that, the logo simply stops showing and the game's own smoke comes back. Nothing else breaks.
+- Leave Smoke Logo enabled when loading the game. It connects to the WebGL renderer when the game starts. If you install it or first turn it on after the match has loaded, reload the page once. Switching the picture off restores the original smoke immediately. Reload with the userscript disabled to remove the startup hooks completely.
+- On Shell Shockers 1.2 the renderer usually runs in a worker. Smoke Logo uses a separate local texture and changes only the color of default blast smoke. An unsupported particle shader falls back to the original effect. Check `ssSmokeLogo.status()` during a match with a saved, enabled picture. Look for `hooked: true` and an empty `blocked` message.
 - **One smoke-logo mod at a time.** [Shellstrike](https://github.com/Virojet/Shell-Shockers-Shellstrike-Mod) puts its own logo on the same smoke, so only one of them can show. While Shellstrike is on, Smoke Logo pauses and its Settings block says so; turn Shellstrike off in the Mod Menu or Tampermonkey and your picture comes back. Your picture and settings are kept meanwhile.
 - If a future Better HUD has its own Smoke Logo, this script stands down and lets that one run.
 
@@ -62,9 +63,12 @@ Untick **Show on grenade smoke** and press **Confirm**, or switch the script off
 ## Privacy
 
 - **Install count only.** The first time it runs, one anonymous hit goes to a public counter ([Abacus](https://abacus.jasoncameron.dev)) so the installs badge above stays current. No picture, settings, names or IDs. It's sent once per browser; the `ssSmokeLogo-install-counted` key in site storage remembers it. That's the only network request the script makes.
-- **Your picture** is read in your browser when you pick it, shrunk there, and kept in this site's local storage under `ssSmokeLogo`, together with the on/off switch. Clearing the site's data, or **Remove**, deletes it.
+- **Your picture** is read and resized in your browser. The pixels are shared with the local renderer over a channel unique to this page. The picture is saved in this site's local storage under `ssSmokeLogo`, together with the on/off switch. Clearing the site's data, or **Remove**, deletes it.
 
 ## Changelog
+
+### 1.0.10 — 2026-12-13
+- Your saved picture shows on default blast smoke again in Shell Shockers 1.2. The renderer now blends your picture into the smoke color and preserves the original opacity and fade. Reload the game once after updating.
 
 ### 1.0.9 — 2026-12-13
 - **New icon:** the Smoke Logo logo (a smoke swirl between SMOKE and LOGO MOD). Nothing else changed.
@@ -78,7 +82,7 @@ Untick **Show on grenade smoke** and press **Confirm**, or switch the script off
 ### 1.0.6 — 2026-12-13
 - **Shell Shockers 1.2:** the settings are back in Settings ▸ the speaker tab. 1.2 rebuilt that tab as three columns, and the script was still looking for the old layout, so nothing showed up. Smoke Logo takes the full width under the game's settings (below Kill Sounds and Gun Sounds if you have them), and no longer makes the other Settings tabs taller.
 
-#### v1.0.5 — current
+#### v1.0.5
 
 - **Works out who shows the smoke logo with Shellstrike installed.** Both put a logo on the same smoke. Before, one of them silently failed, depending on which loaded first. Now Shellstrike always wins while it's on: Smoke Logo pauses, says so in its Settings block, and comes back when Shellstrike is switched off. Use one smoke-logo mod at a time.
 - If the smoke can't take your picture, the Settings block says why, instead of only a note in the browser console.

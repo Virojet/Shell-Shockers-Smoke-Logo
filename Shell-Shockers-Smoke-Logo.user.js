@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Smoke Logo
 // @namespace    https://github.com/Virojet
-// @version      1.0.9
+// @version      1.0.10
 // @description  Put your own picture on the smoke of grenade and rocket blasts. The puffs keep the game's shape, size and fade, and only you see it.
 // @author       Virojet
 // @icon         data:image/png;base64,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
@@ -99,21 +99,9 @@
    shape, same size, same opacity, same fade, so the smoke hides and reveals exactly what it always did. Only the
    picture painted on the puffs changes, and only on your screen. Other players, the match and the server never know.
 
-   How it works (level L3, a narrow property trap, no code patch): the game draws all its smoke from one shared atlas
-   of 128 px cells, and a blast's smoke sprites use cell 144, a grey puff. This script copies that puff into a cell
-   nothing uses (240), paints your picture onto the copy with the "source-atop" blend, which never changes the puff's
-   alpha (so the silhouette and the opacity stay identical, pixel for pixel), and points the blast's default smoke
-   sprites at the copy. To see each blast sprite as the game sets it up, it puts an accessor on the sprite class's
-   "animColors" property (found through window.P.scene.spriteManagers). It only looks at smoke, never at fire, and only
-   at sprites the game's blast code made (at least 0.5 big, startSize -1, in a 300-sprite pool, not additive, still on
-   the default puff cell). Item grenades with their own smoke shape, rocket trails and bullet puffs are left alone.
-   While the logo is off, or you have no picture, nothing is hooked.
-
-   Facts it relies on, read from the game's code in October 2026 (not in the guide's VERIFIED list): window.P.scene,
-   the smoke and fire sprite managers (300 sprites, cells 128 px, one 2048 px canvas atlas), the sprite properties
-   cellIndex, size, startSize, animColors and _manager, the puff on cell 144. If an update changes any of it, nothing
-   breaks: the logo just stops showing (status() says why), and the game's smoke stays as it was. It refuses to paint
-   a cell that is already in use.
+   Since Shell Shockers 1.1, matches use WebGL2 in a worker or on the page. This mod wraps the
+   browser's Worker and WebGL methods (L2) and adds a color blend to the particle shaders at link
+   time. It never changes the game's JavaScript, WebAssembly, smoke texture or particle data.
 
    Your picture: shrunk to 128 px in your browser, kept in this site's localStorage under "ssSmokeLogo", never sent
    anywhere. The only network request is one anonymous install-count hit, once per browser (see the end of the file;
@@ -123,27 +111,16 @@
    Next to Better HUD: it hooks no Better HUD code. If a Better HUD build ever has its own Smoke Logo row, this script
    stands down and lets that one run.
 
-   Next to Shellstrike: Shellstrike puts its fixed logo on the same blast smoke, through the same atlas cell (240), so
-   only one of them can own it. While Shellstrike is running (window.ssShellstrike.status().running), Shellstrike owns
-   it: this script hooks and paints nothing, its Settings cell says why, and status() reports pausedFor "Shellstrike".
-   That holds whichever script loads first. A Mod Menu switch is acted on at once (before Shellstrike's artwork has
-   loaded, so its check of the cell finds it empty); anything else within a second. Use one smoke-logo mod at a time.
+   Next to Shellstrike: while its mod is running we pause to avoid drawing two logos at once.
 
    window.ssSmokeLogo: version, settings(), set({ enabled, image }), status(). */
 (() => {
   "use strict";
   if (window.ssSmokeLogo) return;   // already running: Tampermonkey and the Mod Menu both started it
 
-  const VERSION = "1.0.9";
+  const VERSION = "1.0.10";
   const STORE = "ssSmokeLogo";
-  // The game's particle atlas, as read from its code: one 2048 px canvas of 16 x 16 cells, 128 px each.
-  const ATLAS = 2048, CELL = 128;
-  const PUFF = 144;   // the grey puff every blast's default smoke sprite uses (cellMin 16 + 128)
-  const LOGO = 240;   // the last row of the atlas, which nothing draws in (checked before the first paint)
-  const SHOW = 0.78;  // how much of the cell the picture fills, so it stays inside the puff's soft edge
-  const MIN_SIZE = 0.45;   // blast smoke is 0.5 to 1.5 big; rocket trails and puffs are 0.4
-  const POOL = 300;   // sprites in the game's smoke and fire pools
-  const ADDITIVE = 1; // Babylon's ALPHA_ADD: the fire pool
+  const CELL = 128;
   const DEFAULTS = Object.freeze({ enabled: false, image: "" });
   // Bound now, at document-start: the game may wrap console later.
   const warn = console.warn.bind(console, "[Smoke Logo]");
@@ -169,147 +146,378 @@
   }
 
   /* ---- The picture ---- */
-  let logoImg = null, logoVer = 0;
-  const wanted = () => saved.enabled && !!logoImg;
+  let logoVer = 0;
+  const wanted = () => saved.enabled && !!imagePixels;
   function loadImage() {
-    const data = saved.image;
-    logoImg = null; logoVer++;
-    if (!data) { tick(); return; }
+    const version = ++logoVer;
+    imagePixels = null;
+    tick();
+    if (!running || !saved.image) return;
     const im = new Image();
-    im.onload = () => { if (saved.image === data) { logoImg = im; logoVer++; tick(); repaint(); } };
-    im.onerror = () => once("image", "The saved picture could not be read.");
-    im.src = data;
-  }
-
-  /* ---- The logo cell ---- */
-  const painted = new WeakMap();   // atlas texture -> the picture version drawn into its logo cell
-  const refused = new WeakSet();   // atlas textures this script will not touch (changed game)
-  const cellAt = c => [(c % 16) * CELL, (15 - Math.floor(c / 16)) * CELL];   // the canvas is stored upside down: cell c sits in row 15 - floor(c / 16) from the top
-  let blocked = "";
-  // why: shown in the Settings cell and in status(); hint: the likely cause, for the console.
-  const refuse = (tex, why, hint) => { refused.add(tex); blocked = why; once("atlas", "Not painting the smoke logo: " + why + " (" + (hint || "the game may have changed") + ")."); refresh(); return false; };
-
-  // m: a smoke sprite manager. The game's puff with the picture on it goes into the logo cell; source-atop keeps the
-  // puff's alpha exactly, so the silhouette and opacity are the game's.
-  function paintCell(m) {
-    const tex = m && m.texture;
-    if (!tex || refused.has(tex)) return false;
-    if (painted.get(tex) === logoVer) return true;
-    try {
-      const ctx = tex.getContext && tex.getContext();
-      if (!ctx || !logoImg) return false;
-      if (!ctx.canvas || ctx.canvas.width !== ATLAS || ctx.canvas.height !== ATLAS || m.cellWidth !== CELL || m.cellHeight !== CELL) return refuse(tex, "the particle atlas is not the size it expects");
-      const [px, py] = cellAt(PUFF), [lx, ly] = cellAt(LOGO);
-      if (!painted.has(tex)) {   // first time on this atlas: the cell has to be empty
-        const d = ctx.getImageData(lx, ly, CELL, CELL).data;
-        for (let i = 3; i < d.length; i += 4) if (d[i]) return refuse(tex, "its smoke cell is in use", "another smoke-logo mod may be drawing there; use one at a time");
-      }
-      const t = document.createElement("canvas");
-      t.width = t.height = CELL;
-      const c = t.getContext("2d");
-      c.putImageData(ctx.getImageData(px, py, CELL, CELL), 0, 0);
-      c.globalCompositeOperation = "source-atop";
-      const k = CELL * SHOW, o = (CELL - k) / 2;
-      c.translate(0, CELL); c.scale(1, -1);   // upside down, like the atlas canvas
-      c.drawImage(logoImg, o, o, k, k);
-      ctx.clearRect(lx, ly, CELL, CELL);
-      ctx.drawImage(t, lx, ly);
-      tex.update();
-      painted.set(tex, logoVer);
-      return true;
-    } catch (err) { refused.add(tex); blocked = "painting failed"; once("paint", err); return false; }
-  }
-  const pools = () => {
-    const sc = window.P && window.P.scene, ms = sc && sc.spriteManagers;
-    return ms ? ms.filter(m => m && m.sprites && m.sprites.length === POOL) : [];
-  };
-  const smokePools = () => pools().filter(m => m.blendMode !== ADDITIVE);
-  function repaint() { if (hooked) for (const m of smokePools()) paintCell(m); }   // a new picture shows on live smoke at once
-  function unlogo() { for (const m of pools()) for (const s of m.sprites) if (s.cellIndex === LOGO) s.cellIndex = PUFF; }
-  function clearCells() {
-    for (const m of smokePools()) {
-      const tex = m.texture;
-      if (!painted.has(tex)) continue;
-      try { const [lx, ly] = cellAt(LOGO); tex.getContext().clearRect(lx, ly, CELL, CELL); tex.update(); } catch { /* the atlas is gone */ }
-      painted.delete(tex);
-    }
-  }
-
-  /* ---- The sprite hook ---- */
-  const STORE_SYM = Symbol.for("ssSmokeLogo.value");   // where the accessor keeps a sprite's gradient
-  let chain = null;     // the accessor this script put on the sprite class: { proto, get, set, state, prev }
-  let hooked = false;   // the accessor is installed and switched on
-
-  // Called after the game gave a sprite its gradient. It sets size and startSize before animColors, so they are final here.
-  function redirect(sprite, v) {
-    if (!Array.isArray(v) || !v.length || !(sprite.size > MIN_SIZE) || !(sprite.startSize < 0) || sprite.cellIndex !== PUFF) return;
-    const m = sprite._manager;
-    if (!m || !m.sprites || m.sprites.length !== POOL || m.blendMode === ADDITIVE) return;
-    if (paintCell(m)) sprite.cellIndex = LOGO;
-  }
-  const accessorOf = proto => Object.getOwnPropertyDescriptor(proto, "animColors");
-  // Is our setter still reached when the game assigns a gradient? Another mod may have wrapped it (still reached), or
-  // replaced the accessor (not reached). A throwaway object with the sprite class as its prototype finds out.
-  function inChain(c) {
-    c.state.seen = false;
-    try { Object.create(c.proto).animColors = null; } catch { return false; }
-    return c.state.seen;
-  }
-  // The sprite class of the current scene, or null while there is no scene (or no sprites) yet.
-  function spriteProto() {
-    const sc = window.P && window.P.scene, ms = sc && sc.spriteManagers;
-    const mg = ms && ms.find(m => m && m.sprites && m.sprites.length);
-    const proto = mg && Object.getPrototypeOf(mg.sprites[0]);
-    return proto && proto !== Object.prototype ? proto : null;
-  }
-  function hook() {
-    const proto = spriteProto();
-    if (!proto) return false;
-    const ms = window.P.scene.spriteManagers;
-    if (chain && chain.proto !== proto) { dropChain(chain); chain = null; hooked = false; }
-    // Taken out earlier but wrapped by another mod since, so it is still in the chain: switch it back on, don't stack another.
-    if (chain && chain.proto === proto && inChain(chain)) { chain.state.live = true; hooked = true; return true; }
-    // Another mod may already have an accessor here (Better HUD's Explosion Color): call it, so both keep working.
-    const cur = accessorOf(proto);
-    const prev = cur && (cur.get || cur.set) ? cur : null;
-    const state = { live: true, seen: false };
-    const get = function () { return prev && prev.get ? prev.get.call(this) : this[STORE_SYM]; };
-    const set = function (v) {
-      state.seen = true;
-      if (prev && prev.set) prev.set.call(this, v); else this[STORE_SYM] = v;
-      if (state.live && running) { try { redirect(this, v); } catch (err) { once("redirect", err); } }
+    const bad = () => {
+      if (version !== logoVer) return;
+      once("image", "The saved picture could not be read.");
+      say("Could not read this picture. Choose another image.");
     };
-    try { Object.defineProperty(proto, "animColors", { configurable: true, enumerable: true, get, set }); } catch (err) { once("hook", err); return false; }
-    chain = { proto, get, set, state, prev };
-    hooked = true;
-    // Sprites that already hold the value as their own property would hide the accessor: move it behind it. Values kept
-    // by an earlier accessor of ours that another mod then replaced are handed to the new one the same way.
-    for (const m of ms) for (const s of (m.sprites || [])) {
-      if (Object.prototype.hasOwnProperty.call(s, "animColors")) { const v = s.animColors; delete s.animColors; s.animColors = v; }
-      if (Object.prototype.hasOwnProperty.call(s, STORE_SYM)) { const v = s[STORE_SYM]; delete s[STORE_SYM]; s.animColors = v; }
+    im.onerror = bad;
+    im.onload = () => {
+      if (!running || version !== logoVer) return;
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = CELL;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(im, 0, 0, CELL, CELL);
+        imagePixels = new Uint8Array(ctx.getImageData(0, 0, CELL, CELL).data.buffer);
+        tick();
+      } catch { bad(); }
+    };
+    im.src = saved.image;
+  }
+
+  /* ---- Shell Shockers 1.2 particle renderer ---- */
+  // This function also runs in the game's module worker. Keep it self-contained. Only the game canvas
+  // gets a link hook. No changes to the atlas, the particle buffer, the game scripts or WebAssembly.
+  function renderer(report, worker) {
+    const proto = globalThis.WebGL2RenderingContext?.prototype;
+    if (!proto) return null;
+    const tag = Symbol.for("ssSmokeLogo.wrapper");
+    const programs = new WeakMap();
+    let live = true, pixels = null, active = null, linked = false;
+    function failed(reason) {
+      if (!live) return;
+      report(reason);
+      release();
     }
-    return true;
-  }
-  // Switches our accessor off and, when it is still the top one, puts back what was there before. Returns true when it is gone.
-  function dropChain(c) {
-    c.state.live = false;   // if another mod wrapped ours since, ours stays in the chain and does nothing
-    const cur = accessorOf(c.proto);
-    if (!cur || cur.set !== c.set) return false;
-    if (c.prev) { try { Object.defineProperty(c.proto, "animColors", c.prev); } catch { return false; } return true; }
-    try { delete c.proto.animColors; } catch { return false; }
-    const sc = window.P && window.P.scene;
-    for (const m of (sc && sc.spriteManagers) || []) for (const s of (m.sprites || [])) {
-      if (Object.prototype.hasOwnProperty.call(s, STORE_SYM)) { const v = s[STORE_SYM]; delete s[STORE_SYM]; s.animColors = v; }
+
+    // Keep another mod's wrapper intact, even if it wrapped us after installation.
+    function wrap(obj, name, make) {
+      const original = obj[name], own = Object.getOwnPropertyDescriptor(obj, name);
+      const state = { live: true, original };
+      const fn = make(original, state);
+      fn[tag] = state;
+      obj[name] = fn;
+      return () => {
+        state.live = false;
+        if (obj[name] !== fn) return;
+        if (own) Object.defineProperty(obj, name, own);
+        else delete obj[name];
+      };
     }
-    return true;
+
+    // In 1.2 default blast smoke is cell 16, width 0.5–1.5, normal alpha blend. Fire is additive,
+    // trails are 0.4, wall puffs are smaller than 0.5 and special smoke uses different cells.
+    // Insert next to the original assignments so Better HUD's outer main() can stay in place.
+    function decorate(vs, fs) {
+      const vertex = /\bvColor\s*=\s*color\s*;/g;
+      const fragment = /\bvec4\s+(\w+)\s*=\s*texture\(\s*atlas\s*,\s*vUV\s*\)\s*\*\s*vColor\s*;/g;
+      const vDecl = /\bout\s+vec4\s+vColor\s*;/g, fDecl = /\bin\s+vec4\s+vColor\s*;/g;
+      if (!/\bin\s+vec4\s+posWidth\s*;/.test(vs) || !/\bin\s+vec4\s+heightAngleCell\s*;/.test(vs) ||
+          !/\bin\s+vec2\s+corner\s*;/.test(vs) || !/\buniform\s+vec2\s+grid\s*;/.test(vs) ||
+          !/\buniform\s+sampler2D\s+atlas\s*;/.test(fs) || /\bsssl\w+/.test(vs + fs) ||
+          vs.match(vertex)?.length !== 1 || fs.match(fragment)?.length !== 1 ||
+          vs.match(vDecl)?.length !== 1 || fs.match(fDecl)?.length !== 1) return null;
+      const v = vs.replace(vDecl, m => m + "\nout vec3 ssslUV;").replace(vertex, m => m + `
+    bool ssslPuff = grid == vec2(16., 8.) && heightAngleCell.z == 16. && posWidth.w >= .5 && posWidth.w <= 1.5;
+    ssslUV = vec3(vec2(corner.x, -corner.y) / .78 + .5, ssslPuff ? 1. : 0.);`);
+      const f = fs.replace(fDecl, m => m + "\nin vec3 ssslUV;\nuniform sampler2D ssslPicture;\nuniform bool ssslOn;")
+        .replace(fragment, (m, c) => m + `
+    if (ssslOn && ssslUV.z > .5 && all(lessThanEqual(abs(ssslUV.xy - .5), vec2(.5)))) {
+        vec4 ssslInk = textureLod(ssslPicture, ssslUV.xy, 0.);
+        ${c}.rgb = mix(${c}.rgb, ssslInk.rgb * vColor.rgb, ssslInk.a);
+    }`);
+      return [v, f];
+    }
+
+    // Link temporary copies of the two shaders as a pair. Restore the original attachments even on
+    // success, so the engine can detach/delete its own shaders as usual. Fall back to a normal link.
+    function tryLogo(gl, program, link) {
+      const pair = gl.getAttachedShaders(program);
+      if (pair?.length !== 2) return false;
+      if (gl.getShaderParameter(pair[0], gl.SHADER_TYPE) !== gl.VERTEX_SHADER) pair.reverse();
+      const vs = gl.getShaderSource(pair[0]);
+      if (!vs?.includes("heightAngleCell")) return false;
+      const src = decorate(vs, gl.getShaderSource(pair[1]) || "");
+      if (!src || pair.some(s => gl.getShaderParameter(s, gl.DELETE_STATUS))) {
+        report("the particle shader changed");
+        return false;
+      }
+      const copies = [];
+      let detached = 0, attached = 0;
+      try {
+        for (const [i, type] of [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].entries()) {
+          const shader = gl.createShader(type);
+          if (!shader) return false;
+          copies.push(shader);
+          gl.shaderSource(shader, src[i]);
+          gl.compileShader(shader);
+          if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return false;
+        }
+        for (let i = 0; i < 2; i++) {
+          gl.detachShader(program, pair[i]);
+          detached++;
+          gl.attachShader(program, copies[i]);
+          attached++;
+        }
+        link.call(gl, program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+        const on = gl.getUniformLocation(program, "ssslOn"), picture = gl.getUniformLocation(program, "ssslPicture");
+        if (!on || !picture) return false;
+        programs.set(program, { on, picture });
+        return true;
+      } finally {
+        for (let i = 0; i < attached; i++) gl.detachShader(program, copies[i]);
+        for (let i = 0; i < detached; i++) gl.attachShader(program, pair[i]);
+        for (const sh of copies) gl.deleteShader(sh);
+      }
+    }
+
+    // Pixel unpack state belongs to the engine. Change it only for the single 128 px upload per image.
+    function upload(gl) {
+      const keys = [gl.UNPACK_ROW_LENGTH, gl.UNPACK_SKIP_PIXELS, gl.UNPACK_SKIP_ROWS,
+        gl.UNPACK_FLIP_Y_WEBGL, gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL];
+      const before = keys.map(k => gl.getParameter(k)), buf = gl.getParameter(gl.PIXEL_UNPACK_BUFFER_BINDING);
+      try {
+        if (buf) gl.bindBuffer(gl.PIXEL_UNPACK_BUFFER, null);
+        keys.forEach((k, i) => { if (before[i]) gl.pixelStorei(k, 0); });
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 128, 128, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      } finally {
+        keys.forEach((k, i) => { if (before[i]) gl.pixelStorei(k, before[i]); });
+        if (buf) gl.bindBuffer(gl.PIXEL_UNPACK_BUFFER, buf);
+      }
+    }
+    function release() {
+      if (!active) return;
+      const old = active;
+      active = null;
+      for (const undo of old.undo) try { undo(); } catch { /* already replaced */ }
+      if (old.tex) try { old.gl.deleteTexture(old.tex); } catch { /* context already lost */ }
+    }
+    function watch(gl) {
+      if (!live || !pixels || !gl || gl.isContextLost() || active?.gl === gl) return;
+      release();
+      const unit = gl.getParameter(gl.MAX_COMBINED_TEXTURE_IMAGE_UNITS) - 1;
+      const rec = active = { gl, tex: null, undo: [] };
+      let current = programs.get(gl.getParameter(gl.CURRENT_PROGRAM));
+      rec.undo.push(wrap(gl, "useProgram", (original, state) => function (p) {
+        const result = original.apply(this, arguments);
+        if (state.live) current = programs.get(p);
+        return result;
+      }));
+      // Bind our texture only during the game's normal particle pass. The atlas is shared with fire,
+      // trails and other effects. Neither its contents nor its sampler are ever changed.
+      for (const name of ["drawArraysInstanced", "drawElementsInstanced"]) {
+        rec.undo.push(wrap(gl, name, (draw, state) => function () {
+          if (!state.live || !current || this !== gl) return draw.apply(this, arguments);
+          let wasUnit, previous, bound = false, error = false;
+          try {
+            try {
+              if (gl.isEnabled(gl.BLEND) && gl.getParameter(gl.BLEND_SRC_RGB) === gl.SRC_ALPHA &&
+                  gl.getParameter(gl.BLEND_DST_RGB) === gl.ONE_MINUS_SRC_ALPHA) {
+                wasUnit = gl.getParameter(gl.ACTIVE_TEXTURE);
+                gl.activeTexture(gl.TEXTURE0 + unit);
+                previous = gl.getParameter(gl.TEXTURE_BINDING_2D);
+                bound = true;
+                if (!rec.tex) {
+                  rec.tex = gl.createTexture();
+                  if (!rec.tex) throw new Error("texture");
+                  gl.bindTexture(gl.TEXTURE_2D, rec.tex);
+                  upload(gl);
+                } else gl.bindTexture(gl.TEXTURE_2D, rec.tex);
+                gl.activeTexture(wasUnit);
+                gl.uniform1i(current.picture, unit);
+                gl.uniform1i(current.on, 1);
+              }
+            } catch { error = true; }
+            return draw.apply(this, arguments);
+          } finally {
+            if (bound) try {
+              gl.uniform1i(current.on, 0);
+              gl.uniform1i(current.picture, 0);
+              gl.activeTexture(gl.TEXTURE0 + unit);
+              gl.bindTexture(gl.TEXTURE_2D, previous);
+              gl.activeTexture(wasUnit);
+            } catch { error = true; }
+            if (error) failed("the logo texture could not be drawn");
+          }
+        }));
+      }
+    }
+
+    let context = null, undoLink = null;
+    function install() {
+      if (undoLink) return;
+      undoLink = wrap(proto, "linkProgram", (link, state) => function (p) {
+        if (state.live && live && (worker || this.canvas?.id === "rustCanvas")) {
+          try {
+            if (tryLogo(this, p, link)) {
+              context = this;
+              linked = true;
+              try { watch(this); report(""); }
+              catch { failed("could not attach to the smoke renderer"); }
+              return;
+            }
+          } catch { report("the particle renderer changed"); }
+        }
+        return link.apply(this, arguments);
+      });
+    }
+    install();
+    return (enabled, image) => {
+      live = enabled;
+      if (!live && undoLink) { undoLink(); undoLink = null; }
+      if (live) install();
+      pixels = live && image?.byteLength === 128 * 128 * 4 ? image : null;
+      release();
+      watch(context);
+      if (linked && live) report("");
+    };
   }
-  function unhook() {
-    if (!hooked) return;
-    hooked = false;
-    unlogo();
-    clearCells();
-    if (dropChain(chain)) chain = null;
+
+
+  // The match normally runs off the page. A module import runs the same WebGL hook there before
+  // the original worker starts. Only the 128 px RGBA image goes over this unique, per-page channel.
+  function workerEntry(name, create) {
+    try {
+      const ch = new BroadcastChannel(name);
+      const report = reason => ch.postMessage({ reason });
+      const set = create(report, true);
+      ch.onmessage = ({ data }) => {
+        try { set?.(data.live, data.image); } catch { report("could not update the worker"); }
+      };
+      ch.postMessage({ ready: true });
+    } catch { /* the game still starts with its own smoke */ }
   }
+
+  let pageRenderer = null, workerHook = null, bridge = null, imagePixels = null, sent;
+  let hooked = false, blocked = "", engine = "", waiting = 0;
+  function report(reason) {
+    if (hooked === !reason && blocked === reason) return;
+    hooked = !reason;
+    blocked = reason;
+    if (reason) once("renderer", reason);
+    refresh();
+  }
+  function usePage(reason) {
+    engine = "page";
+    report(reason);
+  }
+  function sync(force = false) {
+    const live = running && !standDown;
+    const image = live && !yielding && wanted() ? imagePixels : null;
+    if (!force && image === sent) return;
+    sent = image;
+    try {
+      pageRenderer?.(live, image);
+      bridge?.channel?.postMessage({ live, image });
+    } catch { report("could not update the smoke renderer"); }
+  }
+  function connect(b) {
+    const channel = b.channel = new BroadcastChannel(b.name);
+    channel.onmessage = ({ data }) => {
+      if (bridge !== b || !running || standDown) return;
+      if (data.ready) {
+        b.cleanup();
+        channel.postMessage({ live: true, image: sent });
+      } else if (typeof data.reason === "string") {
+        engine = "worker";
+        report(data.reason);
+      }
+    };
+  }
+  function disconnect() {
+    if (!bridge?.channel) return;
+    try { bridge.channel.postMessage({ live: false, image: null }); } catch { /* channel closed */ }
+    bridge.channel.close();
+    bridge.channel = null;
+  }
+  function bootWorker(url, construct) {
+    const urls = [];
+    let timer;
+    const moduleURL = text => {
+      const u = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+      urls.push(u);
+      return u;
+    };
+    const cleanup = () => {
+      clearTimeout(timer);
+      while (urls.length) URL.revokeObjectURL(urls.pop());
+    };
+    const b = { name: "ssSmokeLogo-" + crypto.getRandomValues(new Uint32Array(4)).join("-"), cleanup };
+    try {
+      connect(b);
+      const init = moduleURL("(" + workerEntry.toString() + ")(" + JSON.stringify(b.name) + "," + renderer.toString() + ");");
+      const boot = moduleURL("import " + JSON.stringify(init) + ";import " + JSON.stringify(url) + ";");
+      const worker = construct(boot);
+      // Already started. Never retry this constructor because an old channel closed.
+      disconnect();
+      bridge = b;
+      engine = "worker";
+      hooked = false;
+      blocked = "";
+      waiting = 0;
+      timer = setTimeout(cleanup, 60000);
+      return worker;
+    } catch (err) {
+      b.channel?.close();
+      cleanup();
+      throw err;
+    }
+  }
+
+  function startRenderer() {
+    if (standDown) return;
+    try {
+      if (!pageRenderer) pageRenderer = renderer(usePage, false);
+      if (bridge && !bridge.channel) connect(bridge);
+      if (!workerHook && typeof window.Worker === "function" && typeof BroadcastChannel === "function") {
+        const Base = window.Worker;
+        const state = { live: true, original: Base };
+        function SmokeWorker(url, options) {
+          if (!new.target) return Base.apply(this, arguments);
+          const build = args => Reflect.construct(Base, args, new.target);
+          if (state.live && options?.type === "module") try {
+            const u = new URL(url, document.baseURI);
+            const native = u.origin === location.origin && u.pathname === "/rust/worker.js";
+            const hud = u.protocol === "blob:" && u.href === window.__ssbEngineWorkerBlobUrl;
+            if (native || hud) return bootWorker(u.href, boot => {
+              // Better HUD also recognizes its worker by URL. Scope that hint to this constructor call.
+              const hint = Base.__ssbWrapped && hud;
+              if (hint) window.__ssbEngineWorkerBlobUrl = boot;
+              try { return build([boot, options]); }
+              finally { if (hint) window.__ssbEngineWorkerBlobUrl = u.href; }
+            });
+          } catch (err) { once("worker", "Using the game's original worker.", err); }
+          return build(arguments);
+        }
+        SmokeWorker.prototype = Base.prototype;
+        Object.setPrototypeOf(SmokeWorker, Base);
+        SmokeWorker[Symbol.for("ssSmokeLogo.worker")] = state;
+        window.Worker = SmokeWorker;
+        workerHook = { fn: SmokeWorker, state };
+      }
+      if (workerHook) workerHook.state.live = true;
+      sync(true);
+    } catch (err) { once("start", err); report("could not start the smoke renderer"); }
+  }
+  function stopRenderer() {
+    if (workerHook) {
+      workerHook.state.live = false;
+      if (window.Worker === workerHook.fn) {
+        window.Worker = workerHook.state.original;
+        workerHook = null;
+      }
+    }
+    disconnect();
+    pageRenderer?.(false, null);
+    sent = undefined;
+    waiting = 0;
+  }
+
+
 
   /* ---- Settings > the speaker tab > Smoke Logo ---- */
   const CELL_ID = "ss-smoke-logo-cell";
@@ -522,7 +730,7 @@
   // For the Mod Menu's shortcut: opens Settings on the speaker tab, where the Smoke Logo cell is.
   function openSettings() {
     const app = window.vueApp;
-    if (!running || standDown || !app || typeof app.showSettingsPopup !== "function") return false;
+    if (!running || standDown || document.pointerLockElement || !app || typeof app.showSettingsPopup !== "function") return false;
     try {
       app.showSettingsPopup();
       const tab = document.getElementById("misc_button");
@@ -535,32 +743,27 @@
 
   /* ---- On and off ---- */
   let running = false, timer = 0, standDown = false, yielding = false;
-  // A Better HUD build with its own Smoke Logo row (it would use the same atlas cell): let that one run.
+  // Yield to a Better HUD build that has its own Smoke Logo row.
   const betterHudHasLogo = () => typeof window.__ssbSmokeLogoRow === "function";
-  // Shellstrike puts its own logo on the same smoke through the same cell. While it runs it owns the cell, whichever
-  // script loaded first, and this one waits (its settings still work and are kept for later).
   const shellstrikeOn = () => { try { const s = window.ssShellstrike; return !!(s && typeof s.status === "function" && s.status().running); } catch { return false; } };
   const YIELD_NOTE = "Paused: Shellstrike is on and puts its own logo on the same smoke. Use one smoke-logo mod at a time: turn Shellstrike off in the Mod Menu or Tampermonkey to show your picture.";
   const pausedNote = () => yielding ? YIELD_NOTE : blocked && saved.enabled ? "Your picture can't show: " + blocked + "." : "";
-  // Every second: hook the sprite class while a logo is wanted (again, if it was replaced or removed), take the hook out
-  // while it is not, and put the settings cell back if Vue removed it.
   function tick() {
     if (!running) return;
     if (!standDown && betterHudHasLogo()) {
       standDown = true;
-      unhook(); removeUI();
+      stopRenderer(); removeUI();
       try { window.ssModMenu?.unregister?.("smoke-logo"); } catch { /* no Mod Menu */ }
       once("standdown", "Better HUD has its own Smoke Logo: standing down.");
     }
     if (standDown) return;
     const other = shellstrikeOn();
-    if (other !== yielding) {
-      yielding = other;
-      if (other) { unhook(); blocked = ""; }   // its cell is Shellstrike's now; a later refusal is about a new atlas
-      refresh();
-    }
-    if (yielding) { if (!ui || !ui.cell.isConnected) injectUI(); else keepBelowKillSounds(); return; }
-    if (wanted()) { if (!hooked || !inChain(chain) || (spriteProto() || chain.proto) !== chain.proto) { hooked = false; hook(); } } else if (hooked) unhook();
+    if (other !== yielding) { yielding = other; refresh(); }
+    sync();
+    if (wanted() && !yielding && !hooked && !blocked && document.getElementById("rustCanvas")) {
+      if (!waiting) waiting = Date.now();
+      else if (Date.now() - waiting > 15000) report("the renderer is unavailable. Reload with Smoke Logo on");
+    } else waiting = 0;
     if (!ui || !ui.cell.isConnected) injectUI();
     else keepBelowKillSounds();
   }
@@ -577,8 +780,10 @@
     if (running) return;
     running = true;
     document.addEventListener("click", onClick, true);
-    window.addEventListener("ssmodmenu:change", tick);   // Shellstrike switched in the Mod Menu: act before it loads its artwork
-    if (saved.image && !logoImg) loadImage();
+    window.addEventListener("ssmodmenu:change", tick);
+    if (betterHudHasLogo()) { tick(); return; }
+    startRenderer();
+    if (saved.image) loadImage();
     tick();
     timer = setInterval(tick, 1000);
   }
@@ -588,10 +793,11 @@
     clearInterval(timer);
     document.removeEventListener("click", onClick, true);
     window.removeEventListener("ssmodmenu:change", tick);
-    unhook();
+    stopRenderer();
     yielding = false;
     removeUI();
-    logoImg = null;
+    logoVer++;
+    imagePixels = null;
   }
 
   window.ssSmokeLogo = {
@@ -604,8 +810,7 @@
       if (ui) revert({ ...saved });
       return { ...saved };
     },
-    // owner: this script gets the smoke cell when it wants it; pausedFor / reason: who has it instead, and why.
-    status: () => ({ running, standDown, enabled: saved.enabled, hasImage: !!saved.image, logoReady: !!logoImg, hooked: hooked && inChain(chain), blocked, settingsShown: !!ui && ui.cell.isConnected,
+    status: () => ({ running, standDown, enabled: saved.enabled, hasImage: !!saved.image, logoReady: !!imagePixels, engine, hooked: running && !standDown && !yielding && wanted() && hooked, blocked, settingsShown: !!ui && ui.cell.isConnected,
       owner: running && !standDown && !yielding, pausedFor: standDown ? "Better HUD" : yielding ? "Shellstrike" : "",
       reason: standDown ? "Better HUD has its own Smoke Logo row." : yielding ? YIELD_NOTE : blocked ? "Your picture can't show: " + blocked + "." : "" }),
   };
