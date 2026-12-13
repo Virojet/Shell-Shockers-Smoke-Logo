@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         Shell Shockers Smoke Logo
 // @namespace    https://github.com/Virojet
-// @version      1.0.7
+// @version      1.0.8
 // @description  Put your own picture on the smoke of grenade and rocket blasts. The puffs keep the game's shape, size and fade, and only you see it.
 // @author       Virojet
+// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQpSURBVHhe7Z1JbhtBEAR19/P9Hr/NRgsQYYaG4iy1TwYQN05ld1fe+fFRiF+///y9g7z3LeGj3F2+z0h4abkt3601vJw8Jt+zDbyIvCbftyw8uLSV710KHlb6yHdPhweUMXIPKfBQMlbuIxQeRubIvYTAQ8hcuR9XGC5ryD25wFBZS+7LFIbJmnJvJjBE1pb7uwSHyx5yj6fgUNlL7vMQHCZ7yr3uhoNkT7nXXXCI7C33+yP8WM6Qe34JP5Qz5J434Udyltz3N/iBnCX3/QR/LGfKvT/gD6W9W/A33nLvD/hDaece+I2X3Psn/JG08wj81kvuXwVw8ij83kvuXwVw8gyc4aGWH+BZOMdLFcBBCzjTSxXAWCs410sVwFBLONtLFcBQKzjX01stfw/85ohWcK63owtwBc56pwWcGeHIAljC2a+8AmdFOq4AHjBjyytwVqRjCuAN87Y8A2dEO6IAUTB3y6Pw+2jbFyAa5u/xFfxdhq0LkAXPsder33uoApyA5+hs2wJkw/N0VQU4Cc/T1ZYFqAzPWl0VwBGeu6LtCtANnr+apQswCd6tiuUKMBnetYKlCnAHeOdsSxTgTvDu2aYXIINK+dmmFiAa5medhdmZphUgEma/MgrmZjq+AMx9ZxTMzTKlAJEwe48RMDPL0QVg7hG9YV6W4QWIgrln9IRZWY4sADPP6gmzslQB3ugFc7IMLUAEzLyqB8zIVAXYoTWcn+moAjDPSks4O1sVYKdWcG62KsBOLeDMCo4pALOstYJzsw0twNIL5lhrCWdnqgIc0BLOzjK8AEsPmOGhNZyfoQpwQGs4P8OUAiwt4WwvPWBGtCrAAT1gRrRpBVhawtkeesGcSFMLsLSCcz30gjmRqgA79YRZkaYWwBLOttYTZkU6pgALzrfUE2ZFmlYAD5hhpTfMi3RUARbMuWoEzIx0XAEWzLpiBMyMdGQBFsw7YxTMjXRsARbMPGIkzI50dAEWzH1nNMyPdnwB/odnyD7PgueINq0Ay7vD98hQBUiE75FhagGWd4XvkGV6AZZ3g/fPtEQBlneB9862TAGW0+F9K1iqAF9OhHesYst/D+0Cz13N1v8dnAXP0dnWBVhGw/zuti/AMhJmd3dEAZbeMG+KjwKoBK9hzhSflj+hAEtrOH+S3P+IAnx5Fc6bKPf/CX80wb3wu8ly7w/4QzlT7v0Bfyhnyr0/wR/LWXLf3+AHcpbc9yb8SM6Qe34JP5Qz5J5/hB/L3nK/u+AQ2VPudTccJHvKvR6Cw2Qvuc9TcKjsIfd4CQ6XteX+TGCIrCn3ZgrDZC25LxcYKmvIPbnCcJkr9xMCDyFz5F5C4WFkrNxHCjyUjJF7SIcHlD7y3UvBw0pb+d5l4cHlNfm+beBF5DH5nq3h5eS2fLeR8NJ3l+9zS/goU+W9M/kHeF6DS8lVqpMAAAAASUVORK5CYII=
 // @license      MIT
 // @homepageURL  https://github.com/Virojet/Shell-Shockers-Smoke-Logo
 // @supportURL   https://github.com/Virojet/Shell-Shockers-Smoke-Logo/issues
@@ -133,7 +134,7 @@
   "use strict";
   if (window.ssSmokeLogo) return;   // already running: Tampermonkey and the Mod Menu both started it
 
-  const VERSION = "1.0.7";
+  const VERSION = "1.0.8";
   const STORE = "ssSmokeLogo";
   // The game's particle atlas, as read from its code: one 2048 px canvas of 16 x 16 cells, 128 px each.
   const ATLAS = 2048, CELL = 128;
