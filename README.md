@@ -8,7 +8,7 @@
 
 [![Install Smoke Logo](https://img.shields.io/badge/Install_Smoke_Logo-one_click-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Virojet/Shell-Shockers-Smoke-Logo/main/Shell-Shockers-Smoke-Logo.user.js)
 
-[![Version](https://img.shields.io/badge/version-1.0.8-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
+[![Version](https://img.shields.io/badge/version-1.0.9-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](./LICENSE)
 [![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fvirojet-smoke-logo%2Finstalls&query=%24.value&label=installs&color=2ea44f&style=flat-square)](#privacy)
 
@@ -65,6 +65,9 @@ Untick **Show on grenade smoke** and press **Confirm**, or switch the script off
 - **Your picture** is read in your browser when you pick it, shrunk there, and kept in this site's local storage under `ssSmokeLogo`, together with the on/off switch. Clearing the site's data, or **Remove**, deletes it.
 
 ## Changelog
+
+### 1.0.9 — 2026-12-13
+- **New icon:** the Smoke Logo logo (a smoke swirl between SMOKE and LOGO MOD). Nothing else changed.
 
 ### 1.0.8 — 2026-12-13
 - **Icon:** a Smoke Logo icon (a white smoke puff on the game's blue), shown on Greasy Fork and in your script manager. Nothing else changed.
