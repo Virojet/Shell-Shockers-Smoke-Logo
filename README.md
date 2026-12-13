@@ -8,7 +8,7 @@
 
 [![Install Smoke Logo](https://img.shields.io/badge/Install_Smoke_Logo-one_click-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Virojet/Shell-Shockers-Smoke-Logo/main/Shell-Shockers-Smoke-Logo.user.js)
 
-[![Version](https://img.shields.io/badge/version-1.0.10-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
+[![Version](https://img.shields.io/badge/version-1.0.11-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](./LICENSE)
 [![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fvirojet-smoke-logo%2Finstalls&query=%24.value&label=installs&color=2ea44f&style=flat-square)](#privacy)
 
@@ -66,6 +66,9 @@ Untick **Show on grenade smoke** and press **Confirm**, or switch the script off
 - **Your picture** is read and resized in your browser. The pixels are shared with the local renderer over a channel unique to this page. The picture is saved in this site's local storage under `ssSmokeLogo`, together with the on/off switch. Clearing the site's data, or **Remove**, deletes it.
 
 ## Changelog
+
+### 1.0.11 — 2026-12-13
+- **New icon:** a white smoke swirl on sky blue, without text. Nothing else changed.
 
 ### 1.0.10 — 2026-12-13
 - Your saved picture shows on default blast smoke again in Shell Shockers 1.2. The renderer now blends your picture into the smoke color and preserves the original opacity and fade. Reload the game once after updating.
