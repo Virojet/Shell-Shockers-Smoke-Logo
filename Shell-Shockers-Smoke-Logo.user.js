@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Shell Shockers Smoke Logo
 // @namespace    https://github.com/Virojet
-// @version      1.0.6
+// @version      1.0.7
 // @description  Put your own picture on the smoke of grenade and rocket blasts. The puffs keep the game's shape, size and fade, and only you see it.
 // @author       Virojet
 // @license      MIT
@@ -133,7 +133,7 @@
   "use strict";
   if (window.ssSmokeLogo) return;   // already running: Tampermonkey and the Mod Menu both started it
 
-  const VERSION = "1.0.6";
+  const VERSION = "1.0.7";
   const STORE = "ssSmokeLogo";
   // The game's particle atlas, as read from its code: one 2048 px canvas of 16 x 16 cells, 128 px each.
   const ATLAS = 2048, CELL = 128;
@@ -320,8 +320,10 @@
   const CSS = `
 #settingsPopup:has(#${CELL_ID}) { max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 #${CELL_ID} { min-width: 0; grid-column: 1 / -1; }
-#settings_misc.settings-columns > #${CELL_ID} { margin-top: var(--ss-space-md); }
-#settings_misc.settings-tab-hidden > #${CELL_ID} { display: none; }   /* 1.2 keeps hidden tabs in the layout: this cell mustn't make the other tabs taller */
+#settings_misc.settings-columns > .f_col:has(> #ss-kill-sounds, > #ss-smoke-logo-cell) { grid-row: span 2; }   /* Language's column: down both rows, so the middle column keeps no gap */
+#settings_misc.settings-columns:has(> .f_col > #ss-kill-sounds, > .f_col > #ss-smoke-logo-cell) { grid-template-rows: auto 1fr; }   /* its extra height goes under Prevent Accidental Game Close */
+#settings_misc.settings-columns #${CELL_ID} { grid-column: auto; }
+#settings_misc.settings-tab-hidden #${CELL_ID} { display: none; }   /* 1.2 keeps hidden tabs in the layout: this cell mustn't make the other tabs taller */
 #${CELL_ID} .sssl-head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1em; }
 #${CELL_ID} .sssl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin-top: 0.3em; }
 #${CELL_ID} .ss_button, #${CELL_ID} label { flex: none; }
@@ -411,7 +413,10 @@
     const row = el("div", "sssl-row");
     row.append(preview, pick, remove, confirm, note);
     cell.append(head, row, file);
-    grid.append(cell);
+    // In 1.2 it goes in Language's column, under Kill Sounds if that's there (keepBelowKillSounds keeps it below);
+    // before 1.2 it took the whole row at the end.
+    const language = grid.matches(".settings-columns") && grid.querySelector(":scope > .f_col > #pickLanguage");
+    (language ? language.parentNode : grid).append(cell);
 
     if (!document.getElementById(CELL_ID + "-style")) {
       const style = el("style", null, CSS);

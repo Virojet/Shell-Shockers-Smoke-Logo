@@ -8,7 +8,7 @@
 
 [![Install Smoke Logo](https://img.shields.io/badge/Install_Smoke_Logo-one_click-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white)](https://raw.githubusercontent.com/Virojet/Shell-Shockers-Smoke-Logo/main/Shell-Shockers-Smoke-Logo.user.js)
 
-[![Version](https://img.shields.io/badge/version-1.0.6-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
+[![Version](https://img.shields.io/badge/version-1.0.7-0E7697?style=flat-square)](./Shell-Shockers-Smoke-Logo.user.js)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](./LICENSE)
 [![Installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fabacus.jasoncameron.dev%2Fget%2Fvirojet-smoke-logo%2Finstalls&query=%24.value&label=installs&color=2ea44f&style=flat-square)](#privacy)
 
@@ -65,6 +65,9 @@ Untick **Show on grenade smoke** and press **Confirm**, or switch the script off
 - **Your picture** is read in your browser when you pick it, shrunk there, and kept in this site's local storage under `ssSmokeLogo`, together with the on/off switch. Clearing the site's data, or **Remove**, deletes it.
 
 ## Changelog
+
+### 1.0.7 — 2026-12-13
+- **Tighter layout on Shell Shockers 1.2:** Smoke Logo now sits in the Servers and Language column, right under Kill Sounds if you have it, instead of taking a full row at the bottom. The column runs down beside the checkboxes, so there's no empty gap in the middle of the tab.
 
 ### 1.0.6 — 2026-12-13
 - **Shell Shockers 1.2:** the settings are back in Settings ▸ the speaker tab. 1.2 rebuilt that tab as three columns, and the script was still looking for the old layout, so nothing showed up. Smoke Logo takes the full width under the game's settings (below Kill Sounds and Gun Sounds if you have them), and no longer makes the other Settings tabs taller.
